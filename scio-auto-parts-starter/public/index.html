@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9f1d20">
+  <meta name="description" content="Scio Auto Parts inventory and POS prototype">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Scio Auto Parts | Inventory Demo</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">SCIO</div>
+      <div><strong>SCIO AUTO PARTS</strong><small>Inventory & Point of Sale — Demo</small></div>
+    </div>
+    <div id="connection" class="status">Checking connection…</div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">STORE MANAGEMENT</p>
+        <h1>Inventory dashboard</h1>
+        <p class="muted">A first working shell for the Scio Auto Parts demo.</p>
+      </div>
+      <div class="notice"><strong>Demo only</strong><br>Uses fictional sample data saved in this browser.</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat"><span>Parts in catalog</span><strong id="partCount">—</strong></article>
+      <article class="stat"><span>Units on hand</span><strong id="unitCount">—</strong></article>
+      <article class="stat"><span>Demo sales today</span><strong id="salesCount">—</strong></article>
+    </section>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" data-tab="inventory">Inventory</button>
+      <button class="tab" data-tab="pos">Point of Sale</button>
+      <button class="tab" data-tab="distributors">Distributors</button>
+    </nav>
+
+    <section id="inventory" class="panel">
+      <div class="panel-head">
+        <div><h2>Inventory</h2><p class="muted">Search by description, SKU, or barcode.</p></div>
+        <button id="addSample" class="button secondary">Restore sample data</button>
+      </div>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search parts or scan a barcode…" autocomplete="off">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Part / Description</th><th>SKU</th><th>Barcode</th><th>On hand</th><th>Price</th></tr></thead>
+          <tbody id="inventoryRows"></tbody>
+        </table>
+      </div>
+      <p class="hint">USB barcode scanners that type digits and press Enter can be tested in the search box.</p>
+    </section>
+
+    <section id="pos" class="panel hidden">
+      <div class="panel-head"><div><h2>Point of Sale</h2><p class="muted">Fictional cash-sale demonstration.</p></div></div>
+      <div class="pos-grid">
+        <div>
+          <label for="posSearch">Find or scan a part</label>
+          <input id="posSearch" placeholder="Enter SKU, barcode, or description">
+          <div id="posMatches" class="matches"></div>
+        </div>
+        <div>
+          <h3>Current sale</h3>
+          <div id="cart" class="cart"><p class="muted">No items added.</p></div>
+          <div class="total-line"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+          <button id="cashSale" class="button primary" disabled>Complete demo cash sale</button>
+          <p class="hint">Card payments are intentionally not enabled in this prototype.</p>
+        </div>
+      </div>
+      <div id="saleMessage" role="status" class="message"></div>
+    </section>
+
+    <section id="distributors" class="panel hidden">
+      <h2>Distributor connections — mock-up</h2>
+      <p class="muted">These are placeholders only. No accounts are connected and no orders can be placed.</p>
+      <div class="distributor-grid" id="distributorList"></div>
+    </section>
+
+    <footer>
+      <strong>Scio Auto Parts</strong> · Prototype v0.1 · Local demo data only
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

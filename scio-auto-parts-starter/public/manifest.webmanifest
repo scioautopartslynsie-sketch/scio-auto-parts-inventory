@@ -1,0 +1,9 @@
+{
+  "name": "Scio Auto Parts Inventory Demo",
+  "short_name": "Scio Parts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f5f6",
+  "theme_color": "#9f1d20",
+  "icons": []
+}
