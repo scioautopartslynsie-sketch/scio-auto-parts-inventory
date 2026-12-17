@@ -1,0 +1,185 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a82025">
+  <meta name="description" content="Shop Scio Auto Parts online. Find automotive, tractor, hydraulic and hardware parts for local pickup.">
+  <title>Shop Online | Scio Auto Parts</title>
+  <link rel="stylesheet" href="/shop.css">
+</head>
+<body>
+  <header class="shop-header">
+    <a class="brand" href="/shop.html">
+      <div class="logo">SCIO</div>
+      <div>
+        <strong>SCIO AUTO PARTS</strong>
+        <small>Your local parts source</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#categories">Shop Parts</a>
+      <a href="#vehicle-search">Find by Vehicle</a>
+      <a href="#pickup">Pickup Information</a>
+    </nav>
+    <button class="cart-button" id="cartOpen">
+      Cart <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">WELCOME TO SCIO AUTO PARTS</p>
+      <h1>Find the parts you need.</h1>
+      <p>Shop automotive, tractor, hydraulic and hardware supplies.
+         Order online and pick up locally.</p>
+
+      <form id="shopSearch" class="main-search">
+        <input id="searchInput" type="search"
+          placeholder="Search part name, number or description..."
+          aria-label="Search parts">
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="search-note">Know your part number? Search it here.
+        Not sure what you need? Browse our categories below.</p>
+    </section>
+
+    <section class="vehicle-box" id="vehicle-search">
+      <div>
+        <p class="eyebrow">OPTIONAL VEHICLE LOOKUP</p>
+        <h2>Find parts for your vehicle</h2>
+        <p>Choose your vehicle to help narrow down compatible parts.</p>
+      </div>
+      <form id="vehicleForm" class="vehicle-form">
+        <select id="vehicleYear">
+          <option value="">Year</option>
+        </select>
+        <select id="vehicleMake">
+          <option value="">Make</option>
+        </select>
+        <input id="vehicleModel" placeholder="Model">
+        <input id="vehicleEngine" placeholder="Engine (optional)">
+        <button type="submit">Find My Parts</button>
+        <button type="button" class="clear-button" id="clearVehicle">
+          Clear vehicle
+        </button>
+      </form>
+      <p id="vehicleMessage" class="small-note">
+        You can browse without selecting a vehicle.
+      </p>
+    </section>
+
+    <section id="categories" class="categories-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SHOP SCIO AUTO PARTS</p>
+          <h2>Shop by category</h2>
+        </div>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Automotive">
+          <span>🚗</span>
+          <strong>Automotive</strong>
+          <small>Car and truck parts</small>
+        </button>
+        <button class="category-card" data-category="Tractor">
+          <span>🚜</span>
+          <strong>Tractor Parts</strong>
+          <small>Farm and equipment</small>
+        </button>
+        <button class="category-card" data-category="Hydraulic">
+          <span>🔧</span>
+          <strong>Hydraulic</strong>
+          <small>Hoses and fittings</small>
+        </button>
+        <button class="category-card" data-category="Hardware">
+          <span>⚙️</span>
+          <strong>Hardware</strong>
+          <small>Fasteners and supplies</small>
+        </button>
+      </div>
+      <button id="showAll" class="text-button">Show all parts</button>
+    </section>
+
+    <section class="products-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OUR PARTS CATALOG</p>
+          <h2 id="resultsTitle">Shop all parts</h2>
+          <p id="resultsDescription">Browse our sample product catalog.</p>
+        </div>
+        <select id="sortProducts" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+      <div id="productGrid" class="product-grid">
+        <p>Loading products...</p>
+      </div>
+      <p id="noResults" class="no-results" hidden>
+        No matching parts found. Try another search or contact Scio Auto Parts.
+      </p>
+    </section>
+
+    <section class="pickup-section" id="pickup">
+      <h2>Convenient local pickup</h2>
+      <div class="pickup-grid">
+        <div>
+          <strong>In stock at Scio</strong>
+          <p>Parts physically on our shelf can be prepared for pickup.</p>
+        </div>
+        <div>
+          <strong>Distributor delivery</strong>
+          <p>Order eligible parts through Scio and collect them at our store
+             when they arrive.</p>
+        </div>
+        <div>
+          <strong>We'll keep you informed</strong>
+          <p>We'll notify you when your order is ready for pickup.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section">
+      <h2>Can't find what you're looking for?</h2>
+      <p>Contact Scio Auto Parts. We'll help you find the right part.</p>
+    </section>
+  </main>
+
+  <div class="cart-overlay" id="cartOverlay" hidden>
+    <section class="cart-panel" role="dialog" aria-modal="true"
+      aria-labelledby="cartTitle">
+      <div class="cart-heading">
+        <h2 id="cartTitle">Your shopping cart</h2>
+        <button id="cartClose" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cartItems">
+        <p>Your cart is empty.</p>
+      </div>
+      <div class="cart-total">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <button id="checkoutButton" class="primary-button" disabled>
+        Continue to checkout
+      </button>
+      <p class="small-note">
+        Sample shopping cart only. Online payments and real orders are not
+        enabled in this demonstration.
+      </p>
+    </section>
+  </div>
+
+  <footer>
+    <strong>SCIO AUTO PARTS</strong>
+    <p>Local parts. Local service. Convenient pickup.</p>
+    <small>Customer storefront demonstration</small>
+  </footer>
+
+  <script src="/shop.js"></script>
+</body>
+</html>
