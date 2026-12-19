@@ -5,11 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a82025">
-  <meta name="description" content="Shop Scio Auto Parts online. Find automotive, tractor, hydraulic and hardware parts for local pickup.">
-  <title>Shop Online | Scio Auto Parts</title>
+  <meta name="description" content="Scio Auto Parts — automotive, tractor, hydraulic and hardware parts with convenient local pickup.">
+  <title>Scio Auto Parts | Find the Right Parts</title>
   <link rel="stylesheet" href="/shop.css">
 </head>
 <body>
+
+  <!-- HEADER -->
   <header class="shop-header">
     <a class="brand" href="/shop.html">
       <div class="logo">SCIO</div>
@@ -18,98 +20,155 @@
         <small>Your local parts source</small>
       </div>
     </a>
-    <nav>
+
+    <nav aria-label="Main navigation">
+      <a href="/shop.html">Home</a>
       <a href="#categories">Shop Parts</a>
-      <a href="#vehicle-search">Find by Vehicle</a>
+      <a href="#find-parts">Find Parts</a>
       <a href="#pickup">Pickup Information</a>
     </nav>
-    <button class="cart-button" id="cartOpen">
+
+    <button class="cart-button" id="cartOpen" type="button">
       Cart <span id="cartCount">0</span>
     </button>
   </header>
 
   <main>
+
+    <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow">WELCOME TO SCIO AUTO PARTS</p>
-      <h1>Find the parts you need.</h1>
-      <p>Shop automotive, tractor, hydraulic and hardware supplies.
-         Order online and pick up locally.</p>
-
-      <form id="shopSearch" class="main-search">
-        <input id="searchInput" type="search"
-          placeholder="Search part name, number or description..."
-          aria-label="Search parts">
-        <button type="submit">Search</button>
-      </form>
-
-      <p class="search-note">Know your part number? Search it here.
-        Not sure what you need? Browse our categories below.</p>
-    </section>
-
-    <section class="vehicle-box" id="vehicle-search">
-      <div>
-        <p class="eyebrow">OPTIONAL VEHICLE LOOKUP</p>
-        <h2>Find parts for your vehicle</h2>
-        <p>Choose your vehicle to help narrow down compatible parts.</p>
+      <div class="hero-content">
+        <p class="eyebrow">PROUDLY SERVING OUR LOCAL COMMUNITY</p>
+        <h1>GET THE RIGHT PARTS.<br>KEEP YOU ON THE ROAD.</h1>
+        <p>
+          From everyday automotive parts to tractor supplies,
+          hydraulic hoses and hardware — find what you need
+          right here at Scio Auto Parts.
+        </p>
+        <a class="hero-link" href="#find-parts">FIND YOUR PARTS</a>
       </div>
-      <form id="vehicleForm" class="vehicle-form">
-        <select id="vehicleYear">
-          <option value="">Year</option>
-        </select>
-        <select id="vehicleMake">
-          <option value="">Make</option>
-        </select>
-        <input id="vehicleModel" placeholder="Model">
-        <input id="vehicleEngine" placeholder="Engine (optional)">
-        <button type="submit">Find My Parts</button>
-        <button type="button" class="clear-button" id="clearVehicle">
-          Clear vehicle
-        </button>
-      </form>
-      <p id="vehicleMessage" class="small-note">
-        You can browse without selecting a vehicle.
-      </p>
     </section>
 
+    <!-- FIND PARTS -->
+    <section class="find-parts-section" id="find-parts">
+
+      <div class="find-parts-heading">
+        <p class="eyebrow">LET'S FIND WHAT YOU NEED</p>
+        <h2>How can we help you today?</h2>
+        <p>Look up parts by vehicle or search by part number.</p>
+      </div>
+
+      <div class="search-panels">
+
+        <!-- VEHICLE SEARCH -->
+        <section class="search-panel vehicle-panel" id="vehicle-search">
+          <div class="panel-icon">🚗</div>
+          <p class="eyebrow">OPTION 1</p>
+          <h2>Find by Vehicle</h2>
+          <p>Enter your vehicle information to narrow down compatible parts.</p>
+
+          <form id="vehicleForm" class="vehicle-form">
+            <select id="vehicleYear">
+              <option value="">Year</option>
+            </select>
+
+            <select id="vehicleMake">
+              <option value="">Make</option>
+            </select>
+
+            <input id="vehicleModel" placeholder="Model" aria-label="Vehicle model">
+
+            <input id="vehicleEngine" placeholder="Engine (optional)" aria-label="Engine">
+
+            <button type="submit">FIND MY PARTS</button>
+
+            <button type="button" class="clear-button" id="clearVehicle">
+              Clear vehicle
+            </button>
+          </form>
+
+          <p id="vehicleMessage" class="small-note">
+            You can browse without selecting a vehicle.
+          </p>
+        </section>
+
+        <!-- PART NUMBER SEARCH -->
+        <section class="search-panel part-panel">
+          <div class="panel-icon">🔧</div>
+          <p class="eyebrow">OPTION 2</p>
+          <h2>Search Parts</h2>
+          <p>Already know what you're looking for? Search by part number, name or description.</p>
+
+          <form id="shopSearch" class="main-search">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Enter part number or description..."
+              aria-label="Search parts">
+            <button type="submit">SEARCH PARTS</button>
+          </form>
+
+          <div class="search-help">
+            <strong>Can't find your part?</strong>
+            <p>We can help you track it down through our distributor network.</p>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
     <section id="categories" class="categories-section">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">SHOP SCIO AUTO PARTS</p>
-          <h2>Shop by category</h2>
+          <p class="eyebrow">EXPLORE OUR SELECTION</p>
+          <h2>Shop by Category</h2>
+          <p>Parts and supplies for work, home and everything in between.</p>
         </div>
       </div>
+
       <div class="category-grid">
-        <button class="category-card" data-category="Automotive">
+
+        <button class="category-card" data-category="Automotive" type="button">
           <span>🚗</span>
           <strong>Automotive</strong>
           <small>Car and truck parts</small>
         </button>
-        <button class="category-card" data-category="Tractor">
+
+        <button class="category-card" data-category="Tractor" type="button">
           <span>🚜</span>
-          <strong>Tractor Parts</strong>
-          <small>Farm and equipment</small>
+          <strong>Tractor & Agriculture</strong>
+          <small>Farm and equipment supplies</small>
         </button>
-        <button class="category-card" data-category="Hydraulic">
+
+        <button class="category-card" data-category="Hydraulic" type="button">
           <span>🔧</span>
           <strong>Hydraulic</strong>
-          <small>Hoses and fittings</small>
+          <small>Hoses, fittings and supplies</small>
         </button>
-        <button class="category-card" data-category="Hardware">
+
+        <button class="category-card" data-category="Hardware" type="button">
           <span>⚙️</span>
           <strong>Hardware</strong>
-          <small>Fasteners and supplies</small>
+          <small>Fasteners and shop supplies</small>
         </button>
+
       </div>
-      <button id="showAll" class="text-button">Show all parts</button>
+
+      <button id="showAll" class="text-button" type="button">
+        VIEW ALL PARTS →
+      </button>
     </section>
 
+    <!-- PRODUCTS -->
     <section class="products-section">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">OUR PARTS CATALOG</p>
-          <h2 id="resultsTitle">Shop all parts</h2>
-          <p id="resultsDescription">Browse our sample product catalog.</p>
+          <p class="eyebrow">SCIO AUTO PARTS CATALOG</p>
+          <h2 id="resultsTitle">Featured Parts</h2>
+          <p id="resultsDescription">Browse available products and supplies.</p>
         </div>
+
         <select id="sortProducts" aria-label="Sort products">
           <option value="featured">Featured</option>
           <option value="low">Price: Low to High</option>
@@ -117,69 +176,89 @@
           <option value="name">Name: A to Z</option>
         </select>
       </div>
+
       <div id="productGrid" class="product-grid">
         <p>Loading products...</p>
       </div>
+
       <p id="noResults" class="no-results" hidden>
         No matching parts found. Try another search or contact Scio Auto Parts.
       </p>
     </section>
 
+    <!-- PICKUP -->
     <section class="pickup-section" id="pickup">
-      <h2>Convenient local pickup</h2>
+      <p class="eyebrow">SHOP LOCAL. PICK UP LOCAL.</p>
+      <h2>Getting Your Parts Is Easy</h2>
+
       <div class="pickup-grid">
         <div>
-          <strong>In stock at Scio</strong>
-          <p>Parts physically on our shelf can be prepared for pickup.</p>
+          <span>📦</span>
+          <strong>In Stock at Scio</strong>
+          <p>Parts physically on our shelves can be prepared for local pickup.</p>
         </div>
+
         <div>
-          <strong>Distributor delivery</strong>
-          <p>Order eligible parts through Scio and collect them at our store
-             when they arrive.</p>
+          <span>🚚</span>
+          <strong>Distributor Delivery</strong>
+          <p>If we don't have it, eligible distributor items can be ordered for pickup at our store.</p>
         </div>
+
         <div>
-          <strong>We'll keep you informed</strong>
-          <p>We'll notify you when your order is ready for pickup.</p>
+          <span>📲</span>
+          <strong>Pickup Updates</strong>
+          <p>We'll keep you informed when your order is ready to collect.</p>
         </div>
       </div>
     </section>
 
+    <!-- CUSTOMER SUPPORT -->
     <section class="contact-section">
-      <h2>Can't find what you're looking for?</h2>
-      <p>Contact Scio Auto Parts. We'll help you find the right part.</p>
+      <p class="eyebrow">YOUR LOCAL PARTS EXPERTS</p>
+      <h2>Need Help Finding the Right Part?</h2>
+      <p>Not sure what you need? Let Scio Auto Parts help you find it.</p>
     </section>
+
   </main>
 
+  <!-- SHOPPING CART -->
   <div class="cart-overlay" id="cartOverlay" hidden>
     <section class="cart-panel" role="dialog" aria-modal="true"
       aria-labelledby="cartTitle">
+
       <div class="cart-heading">
-        <h2 id="cartTitle">Your shopping cart</h2>
-        <button id="cartClose" aria-label="Close cart">✕</button>
+        <h2 id="cartTitle">Your Shopping Cart</h2>
+        <button id="cartClose" type="button" aria-label="Close cart">✕</button>
       </div>
+
       <div id="cartItems">
         <p>Your cart is empty.</p>
       </div>
+
       <div class="cart-total">
         <span>Subtotal</span>
         <strong id="cartSubtotal">$0.00</strong>
       </div>
+
       <button id="checkoutButton" class="primary-button" disabled>
-        Continue to checkout
+        Continue to Checkout
       </button>
+
       <p class="small-note">
-        Sample shopping cart only. Online payments and real orders are not
-        enabled in this demonstration.
+        Demonstration storefront. Online payments and real orders are not enabled yet.
       </p>
+
     </section>
   </div>
 
+  <!-- FOOTER -->
   <footer>
     <strong>SCIO AUTO PARTS</strong>
-    <p>Local parts. Local service. Convenient pickup.</p>
-    <small>Customer storefront demonstration</small>
+    <p>Local Parts. Local Service. Convenient Pickup.</p>
+    <small>Serving our community with the parts you need.</small>
   </footer>
 
   <script src="/shop.js"></script>
+
 </body>
 </html>
