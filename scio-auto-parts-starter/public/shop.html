@@ -58,11 +58,70 @@
         <p>Look up parts by vehicle or search by part number.</p>
       </div>
 
-      <div class="search-panels">
+ 
+<div class="search-panels">
 
-        <!-- VEHICLE SEARCH -->
-        <section class="search-panel vehicle-panel" id="vehicle-search">
-          <div class="panel-icon">🚗</div>
+  <div class="search-switch">
+    <button type="button" class="search-tab active" id="vehicleTab">
+      🚗 FIND BY VEHICLE
+    </button>
+    <button type="button" class="search-tab" id="partTab">
+      🔧 SEARCH BY PART
+    </button>
+  </div>
+
+  <!-- VEHICLE SEARCH -->
+  <section class="search-panel vehicle-panel" id="vehicle-search">
+    <h2>Find by Vehicle</h2>
+    <p>Enter your vehicle information to narrow down compatible parts.</p>
+
+    <form id="vehicleForm" class="vehicle-form">
+      <select id="vehicleYear">
+        <option value="">Year</option>
+      </select>
+
+      <select id="vehicleMake">
+        <option value="">Make</option>
+      </select>
+
+      <input id="vehicleModel" placeholder="Model" aria-label="Vehicle model">
+
+      <input id="vehicleEngine" placeholder="Engine (optional)" aria-label="Engine">
+
+      <button type="submit">FIND MY PARTS</button>
+
+      <button type="button" class="clear-button" id="clearVehicle">
+        Clear vehicle
+      </button>
+    </form>
+
+    <p id="vehicleMessage" class="small-note">
+      You can browse without selecting a vehicle.
+    </p>
+  </section>
+
+  <!-- PART SEARCH -->
+  <section class="search-panel part-panel" id="part-search" hidden>
+    <h2>Search Parts</h2>
+    <p>Search by part number, name or description.</p>
+
+    <form id="shopSearch" class="main-search">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Enter part number or description..."
+        aria-label="Search parts">
+      <button type="submit">SEARCH PARTS</button>
+    </form>
+
+    <div class="search-help">
+      <strong>Can't find your part?</strong>
+      <p>We can help you track it down through our distributor network.</p>
+    </div>
+  </section>
+
+</div>
+
           <p class="eyebrow">OPTION 1</p>
           <h2>Find by Vehicle</h2>
           <p>Enter your vehicle information to narrow down compatible parts.</p>
