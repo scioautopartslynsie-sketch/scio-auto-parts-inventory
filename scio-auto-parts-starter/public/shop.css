@@ -783,3 +783,36 @@ footer strong {
     padding: 22px;
   }
 }
+
+
+
+/* SEARCH METHOD SWITCHING */
+
+.search-switch {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.search-tab {
+  padding: 14px 28px;
+  border: 2px solid #a82025;
+  border-radius: 8px;
+  background: #fff;
+  color: #a82025;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.search-tab.active {
+  background: #a82025;
+  color: #fff;
+}
+
+.search-tab:hover {
+  background: #861a1e;
+  color: #fff;
+}
