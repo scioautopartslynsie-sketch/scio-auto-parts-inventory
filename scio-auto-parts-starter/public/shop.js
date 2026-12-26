@@ -286,3 +286,23 @@ $("clearVehicle").addEventListener("click", () => {
 
 renderProducts();
 renderCart();
+
+
+
+// SEARCH PANEL SWITCHING
+
+$("vehicleTab").addEventListener("click", () => {
+  $("vehicle-search").hidden = false;
+  $("part-search").hidden = true;
+
+  $("vehicleTab").classList.add("active");
+  $("partTab").classList.remove("active");
+});
+
+$("partTab").addEventListener("click", () => {
+  $("vehicle-search").hidden = true;
+  $("part-search").hidden = false;
+
+  $("partTab").classList.add("active");
+  $("vehicleTab").classList.remove("active");
+});
