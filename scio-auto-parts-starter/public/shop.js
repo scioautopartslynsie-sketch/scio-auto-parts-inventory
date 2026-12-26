@@ -135,11 +135,15 @@ function renderCart() {
       <div class="cart-item">
         <span>
           ${item.name}<br>
-          ${item.quantity} × ${money(item.price)}
+          ${money(item.price)} each
         </span>
         <span>
+          <button data-decrease="${item.id}" type="button">−</button>
+          ${item.quantity}
+          <button data-increase="${item.id}" type="button">+</button>
+          <br>
           ${money(item.price * item.quantity)}
-          <button data-remove="${item.id}">Remove</button>
+          <button data-remove="${item.id}" type="button">Remove</button>
         </span>
       </div>
     `).join("")
@@ -152,6 +156,33 @@ function renderCart() {
   $("cartSubtotal").textContent = money(subtotal);
   $("checkoutButton").disabled = cart.length === 0;
 
+  document.querySelectorAll("[data-increase]").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = cart.find(
+        item => item.id === Number(button.dataset.increase)
+      );
+      if (item) item.quantity++;
+      renderCart();
+    });
+  });
+
+  document.querySelectorAll("[data-decrease]").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = cart.find(
+        item => item.id === Number(button.dataset.decrease)
+      );
+
+      if (item) {
+        item.quantity--;
+        if (item.quantity <= 0) {
+          cart = cart.filter(cartItem => cartItem.id !== item.id);
+        }
+      }
+
+      renderCart();
+    });
+  });
+
   document.querySelectorAll("[data-remove]").forEach(button => {
     button.addEventListener("click", () => {
       cart = cart.filter(
@@ -161,7 +192,6 @@ function renderCart() {
     });
   });
 }
-
 $("shopSearch").addEventListener("submit", event => {
   event.preventDefault();
   searchTerm = $("searchInput").value.trim().toLowerCase();
