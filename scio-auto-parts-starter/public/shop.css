@@ -59,8 +59,8 @@ button {
   flex-shrink: 0;
 }
 .brand-logo {
-  width: 150px;
-  height: 95px;
+  width: 190px;
+  height: 120px;
   object-fit: contain;
   display: block;
 }
