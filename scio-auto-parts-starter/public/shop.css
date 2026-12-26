@@ -58,6 +58,12 @@ button {
   text-decoration: none;
   flex-shrink: 0;
 }
+.brand-logo {
+  width: 110px;
+  height: 75px;
+  object-fit: contain;
+  display: block;
+}
 
 .logo {
   background: var(--red);
