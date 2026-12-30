@@ -12,3 +12,49 @@ main{max-width:1120px;margin:28px auto;padding:0 18px}.intro{display:flex;justif
 .distributor-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}.distributor{padding:14px;border:1px solid #e3e5e7;border-radius:8px}.distributor span{font-size:12px;color:#777;display:block;margin-top:5px}
 footer{padding:24px 4px;color:#777;font-size:12px}
 @media(max-width:680px){.intro,.panel-head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:1fr}.pos-grid{grid-template-columns:1fr}.distributor-grid{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+
+
+/* INVENTORY PART FORM */
+
+.part-form {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.form-grid label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.form-grid select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd0d5;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media(max-width:680px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
