@@ -41,10 +41,65 @@
     </nav>
 
     <section id="inventory" class="panel">
-      <div class="panel-head">
-        <div><h2>Inventory</h2><p class="muted">Search by description, SKU, or barcode.</p></div>
-        <button id="addSample" class="button secondary">Restore sample data</button>
-      </div>
+     <div class="panel-head">
+  <div>
+    <h2>Inventory</h2>
+    <p class="muted">Search by description, SKU, or barcode.</p>
+  </div>
+  <div>
+    <button id="newPartButton" class="button primary">+ Add New Part</button>
+    <button id="addSample" class="button secondary">Restore sample data</button>
+  </div>
+</div>
+
+<div id="newPartForm" class="part-form hidden">
+  <h3>Add New Part</h3>
+
+  <div class="form-grid">
+    <div>
+      <label for="partName">Part Description</label>
+      <input id="partName" placeholder="Part name">
+    </div>
+    <div>
+      <label for="partSku">SKU</label>
+      <input id="partSku" placeholder="Internal part number">
+    </div>
+    <div>
+      <label for="partBarcode">Barcode</label>
+      <input id="partBarcode" placeholder="Barcode number">
+    </div>
+    <div>
+      <label for="partCategory">Category</label>
+      <select id="partCategory">
+        <option value="">Select category</option>
+        <option>Automotive</option>
+        <option>Tractor</option>
+        <option>Hydraulic</option>
+        <option>Hardware</option>
+        <option>Tools</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div>
+      <label for="partCost">Wholesale Cost ($)</label>
+      <input id="partCost" type="number" min="0" step="0.01">
+    </div>
+    <div>
+      <label for="partPrice">Selling Price ($)</label>
+      <input id="partPrice" type="number" min="0" step="0.01">
+    </div>
+    <div>
+      <label for="partQty">Starting Quantity</label>
+      <input id="partQty" type="number" min="0" step="1" value="0">
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button id="saveNewPart" class="button primary">Save Part</button>
+    <button id="cancelNewPart" class="button secondary">Cancel</button>
+  </div>
+  <p id="partFormMessage" class="message"></p>
+</div>
       <div class="search-row">
         <input id="search" type="search" placeholder="Search parts or scan a barcode…" autocomplete="off">
       </div>
