@@ -54,6 +54,63 @@ async function init(){
   $("search").addEventListener("input",renderInventory);$("posSearch").addEventListener("input",renderMatches);
   $("posSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const m=findMatches(e.target.value.trim());if(m.length===1){const p=m[0];if(p.qty>0){const line=cart.find(x=>x.id===p.id);if(line)line.count++;else cart.push({...p,count:1});renderCart();e.target.value="";renderMatches();}}}});
   $("cashSale").onclick=completeCashSale;
+    // ADD NEW INVENTORY PART
+
+  $("newPartButton").onclick=()=>{
+    $("newPartForm").classList.remove("hidden");
+    $("partFormMessage").textContent="";
+  };
+
+  $("cancelNewPart").onclick=()=>{
+    $("newPartForm").classList.add("hidden");
+  };
+
+  $("saveNewPart").onclick=async()=>{
+    const name=$("partName").value.trim();
+    const sku=$("partSku").value.trim();
+    const barcode=$("partBarcode").value.trim();
+    const category=$("partCategory").value;
+    const cost=Number($("partCost").value);
+    const price=Number($("partPrice").value);
+    const qty=Number($("partQty").value);
+
+    if(!name||!sku||!category||$("partCost").value===""||$("partPrice").value===""||$("partQty").value===""){
+      $("partFormMessage").textContent="Please complete all required fields.";
+      return;
+    }
+
+    if(cost<0||price<0||qty<0||!Number.isInteger(qty)){
+      $("partFormMessage").textContent="Enter valid costs, prices, and a whole-number quantity.";
+      return;
+    }
+
+    if(parts.some(p=>p.sku.toLowerCase()===sku.toLowerCase())){
+      $("partFormMessage").textContent="That SKU already exists.";
+      return;
+    }
+
+    if(barcode&&parts.some(p=>p.barcode===barcode)){
+      $("partFormMessage").textContent="That barcode already exists.";
+      return;
+    }
+
+    const newPart={
+      id:"p-"+crypto.randomUUID(),
+      name,sku,barcode,category,cost,price,qty
+    };
+
+    await put("parts",newPart);
+    parts=await all("parts");
+    renderInventory();
+
+    $("partFormMessage").textContent="Part saved successfully.";
+
+    ["partName","partSku","partBarcode","partCost","partPrice"].forEach(id=>$(id).value="");
+    $("partCategory").value="";
+    $("partQty").value="0";
+  };
+
+  
   $("addSample").onclick=async()=>{for(const p of starterParts){await put("parts",p);}parts=await all("parts");renderInventory();};
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   $("distributorList").innerHTML=distributors.map(n=>`<div class="distributor"><strong>${esc(n)}</strong><span>Mock-up · Not connected</span></div>`).join("");
