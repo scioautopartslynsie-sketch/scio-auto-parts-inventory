@@ -21,6 +21,24 @@ function renderInventory(){
   const q=$("search").value.trim().toLowerCase();
   const shown=parts.filter(p=>[p.name,p.sku,p.barcode].some(v=>String(v).toLowerCase().includes(q)));
   $("inventoryRows").innerHTML=shown.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku)}</td><td>${esc(p.barcode)}</td><td>${p.qty}</td><td>${money(p.price)}</td><td><button class="button secondary" data-edit="${esc(p.id)}">Edit</button></td></tr>`).join("")||'<tr><td colspan="6">No matching demo parts.</td></tr>';
+    $("inventoryRows").querySelectorAll("[data-edit]").forEach(b=>{
+    b.onclick=()=>{
+      const p=parts.find(x=>x.id===b.dataset.edit);
+      if(!p)return;
+
+      $("partName").value=p.name;
+      $("partSku").value=p.sku;
+      $("partBarcode").value=p.barcode||"";
+      $("partCategory").value=p.category||"";
+      $("partCost").value=p.cost??"";
+      $("partPrice").value=p.price;
+      $("partQty").value=p.qty;
+
+      $("newPartForm").classList.remove("hidden");
+      $("partFormMessage").textContent="Editing: "+p.name;
+      $("saveNewPart").textContent="Update Part";
+    };
+  });
   $("partCount").textContent=parts.length;$("unitCount").textContent=parts.reduce((n,p)=>n+p.qty,0);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
