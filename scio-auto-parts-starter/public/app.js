@@ -17,6 +17,21 @@ function all(store){return new Promise((resolve,reject)=>{const r=tx(store).getA
 function put(store,value){return new Promise((resolve,reject)=>{const r=tx(store,"readwrite").put(value);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error);});}
 async function seed(){const existing=await all("parts");if(!existing.length){for(const p of starterParts)await put("parts",p);}parts=await all("parts");}
 function money(n){return "$"+Number(n).toFixed(2);}
+function calculatePrices(){
+  const cost=Number($("partCost").value);
+
+  if($("partCost").value==="") {
+    $("partPrice").value="";
+    $("companyPrice").value="";
+    $("employeePrice").value="";
+    return;
+  }
+
+  $("partPrice").value=(cost*1.40).toFixed(2);
+  $("companyPrice").value=(cost*1.38).toFixed(2);
+  $("employeePrice").value=(cost*1.10).toFixed(2);
+}
+
 function renderInventory(){
   const q=$("search").value.trim().toLowerCase();
   const shown=parts.filter(p=>[p.name,p.sku,p.barcode].some(v=>String(v).toLowerCase().includes(q)));
@@ -32,7 +47,7 @@ function renderInventory(){
       $("partBarcode").value=p.barcode||"";
       $("partCategory").value=p.category||"";
       $("partCost").value=p.cost??"";
-      $("partPrice").value=p.price;
+      calculatePrices();
       $("partQty").value=p.qty;
 
       $("newPartForm").classList.remove("hidden");
@@ -71,6 +86,7 @@ async function init(){
   db=await openDB();await seed();renderInventory();renderCart();
   const sales=await all("sales");$("salesCount").textContent=sales.length;
   $("search").addEventListener("input",renderInventory);$("posSearch").addEventListener("input",renderMatches);
+  $("partCost").addEventListener("input",calculatePrices);
   $("posSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const m=findMatches(e.target.value.trim());if(m.length===1){const p=m[0];if(p.qty>0){const line=cart.find(x=>x.id===p.id);if(line)line.count++;else cart.push({...p,count:1});renderCart();e.target.value="";renderMatches();}}}});
   $("cashSale").onclick=completeCashSale;
     // ADD NEW INVENTORY PART
@@ -95,6 +111,8 @@ async function init(){
     const category=$("partCategory").value;
     const cost=Number($("partCost").value);
     const price=Number($("partPrice").value);
+    const companyPrice=Number($("companyPrice").value);
+    const employeePrice=Number($("employeePrice").value);
     const qty=Number($("partQty").value);
 
     if(!name||!sku||!category||$("partCost").value===""||$("partPrice").value===""||$("partQty").value===""){
@@ -119,7 +137,7 @@ async function init(){
 
 const newPart={
   id: editingPartId || "p-"+crypto.randomUUID(),
-  name,sku,barcode,category,cost,price,qty
+  name,sku,barcode,category,cost,price,companyPrice,employeePrice,qty
 };
 
 await put("parts",newPart);
@@ -136,6 +154,7 @@ $("saveNewPart").textContent="Save Part";
     ["partName","partSku","partBarcode","partCost","partPrice"].forEach(id=>$(id).value="");
     $("partCategory").value="";
     $("partQty").value="0";
+    calculatePrices();
   };
 
   
