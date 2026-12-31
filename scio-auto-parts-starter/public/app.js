@@ -35,7 +35,7 @@ function calculatePrices(){
 function renderInventory(){
   const q=$("search").value.trim().toLowerCase();
   const shown=parts.filter(p=>[p.name,p.sku,p.barcode].some(v=>String(v).toLowerCase().includes(q)));
-  $("inventoryRows").innerHTML=shown.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku)}</td><td>${esc(p.barcode)}</td><td>${p.qty}</td><td>${money(p.price)}</td><td><button class="button secondary" data-edit="${esc(p.id)}">Edit</button></td></tr>`).join("")||'<tr><td colspan="6">No matching demo parts.</td></tr>';
+  $("inventoryRows").innerHTML=shown.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku)}</td><td>${esc(p.barcode)}</td><td>${p.qty}</td><td>${money(p.price)}</td><td><button class="button secondary" data-edit="${esc(p.id)}">Edit</button></td></tr>`).join("")||'<tr><td colspan="6">No matching parts found.</td></tr>';
     $("inventoryRows").querySelectorAll("[data-edit]").forEach(b=>{
     b.onclick=()=>{
       const p=parts.find(x=>x.id===b.dataset.edit);
@@ -74,7 +74,7 @@ async function completeCashSale(){
   const sale={id:"sale-"+crypto.randomUUID(),createdAt:new Date().toISOString(),type:"DEMO_CASH",items:cart.map(x=>({id:x.id,name:x.name,qty:x.count,price:x.price})),total:cart.reduce((n,x)=>n+x.price*x.count,0)};
   await put("sales",sale);
   for(const line of cart){const p=parts.find(x=>x.id===line.id);p.qty-=line.count;await put("parts",p);}
-  cart=[];parts=await all("parts");renderInventory();renderCart();$("posSearch").value="";renderMatches();$("saleMessage").textContent="Demo cash sale saved on this computer. No payment was processed.";
+  cart=[];parts=await all("parts");renderInventory();renderCart();$("posSearch").value="";renderMatches();$("saleMessage").textContent="Sale recorded successfully.";
   const sales=await all("sales");$("salesCount").textContent=sales.length;
 }
 function setTab(tab){
