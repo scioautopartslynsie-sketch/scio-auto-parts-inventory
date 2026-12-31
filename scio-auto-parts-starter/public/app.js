@@ -5,7 +5,7 @@ const starterParts = [
   {id:"p4",name:"Tractor Grease Fitting Kit",sku:"TRAC-008",barcode:"100000000008",qty:5,price:7.25}
 ];
 const distributors = ["FMP","General Automotive","Parts Authority","My Place for Parts","Potter Webster Company"];
-let db, parts=[], cart=[];
+let db, parts=[], cart=[], editingPartId=null;
 const $ = id => document.getElementById(id);
 function openDB(){return new Promise((resolve,reject)=>{
   const req=indexedDB.open("ScioAutoPartsDemo",1);
@@ -24,6 +24,7 @@ function renderInventory(){
     $("inventoryRows").querySelectorAll("[data-edit]").forEach(b=>{
     b.onclick=()=>{
       const p=parts.find(x=>x.id===b.dataset.edit);
+      editingPartId=p.id;
       if(!p)return;
 
       $("partName").value=p.name;
@@ -74,14 +75,18 @@ async function init(){
   $("cashSale").onclick=completeCashSale;
     // ADD NEW INVENTORY PART
 
-  $("newPartButton").onclick=()=>{
-    $("newPartForm").classList.remove("hidden");
-    $("partFormMessage").textContent="";
-  };
+ $("newPartButton").onclick=()=>{
+  editingPartId=null;
+  $("saveNewPart").textContent="Save Part";
+  $("newPartForm").classList.remove("hidden");
+  $("partFormMessage").textContent="";
+};
 
-  $("cancelNewPart").onclick=()=>{
-    $("newPartForm").classList.add("hidden");
-  };
+ $("cancelNewPart").onclick=()=>{
+  $("newPartForm").classList.add("hidden");
+  editingPartId=null;
+  $("saveNewPart").textContent="Save Part";
+};
 
   $("saveNewPart").onclick=async()=>{
     const name=$("partName").value.trim();
@@ -102,7 +107,7 @@ async function init(){
       return;
     }
 
-    if(parts.some(p=>p.sku.toLowerCase()===sku.toLowerCase())){
+    if(parts.some(p=>p.sku.toLowerCase()===sku.toLowerCase()&&p.id!==editingPartId)){
       $("partFormMessage").textContent="That SKU already exists.";
       return;
     }
@@ -112,16 +117,21 @@ async function init(){
       return;
     }
 
-    const newPart={
-      id:"p-"+crypto.randomUUID(),
-      name,sku,barcode,category,cost,price,qty
-    };
+const newPart={
+  id: editingPartId || "p-"+crypto.randomUUID(),
+  name,sku,barcode,category,cost,price,qty
+};
 
-    await put("parts",newPart);
-    parts=await all("parts");
-    renderInventory();
+await put("parts",newPart);
+parts=await all("parts");
+renderInventory();
 
-    $("partFormMessage").textContent="Part saved successfully.";
+$("partFormMessage").textContent=editingPartId
+  ? "Part updated successfully."
+  : "Part saved successfully.";
+
+editingPartId=null;
+$("saveNewPart").textContent="Save Part";
 
     ["partName","partSku","partBarcode","partCost","partPrice"].forEach(id=>$(id).value="");
     $("partCategory").value="";
