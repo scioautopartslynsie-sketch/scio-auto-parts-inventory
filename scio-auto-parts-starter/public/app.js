@@ -112,7 +112,7 @@ async function init(){
       return;
     }
 
-    if(barcode&&parts.some(p=>p.barcode===barcode)){
+    if(barcode&&parts.some(p=>p.barcode===barcode&&p.id!==editingPartId)){
       $("partFormMessage").textContent="That barcode already exists.";
       return;
     }
