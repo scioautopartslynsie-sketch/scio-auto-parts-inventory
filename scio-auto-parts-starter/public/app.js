@@ -70,8 +70,8 @@ function renderMatches(){
   $("posMatches").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const p=parts.find(x=>x.id===b.dataset.add);if(!p||p.qty<1)return;const line=cart.find(x=>x.id===p.id);if(line)line.count++;else cart.push({...p,count:1});renderCart();});
 }
 async function completeCashSale(){
-  for(const line of cart){const p=parts.find(x=>x.id===line.id);if(!p||p.qty<line.count){$("saleMessage").textContent="Not enough demo stock to complete this sale.";return;}}
-  const sale={id:"sale-"+crypto.randomUUID(),createdAt:new Date().toISOString(),type:"DEMO_CASH",items:cart.map(x=>({id:x.id,name:x.name,qty:x.count,price:x.price})),total:cart.reduce((n,x)=>n+x.price*x.count,0)};
+  for(const line of cart){const p=parts.find(x=>x.id===line.id);if(!p||p.qty<line.count){$("saleMessage").textContent="Not enough stock to complete this sale.";return;}}
+  const sale={id:"sale-"+crypto.randomUUID(),createdAt:new Date().toISOString(),type:"CASH",items:cart.map(x=>({id:x.id,name:x.name,qty:x.count,price:x.price})),total:cart.reduce((n,x)=>n+x.price*x.count,0)};
   await put("sales",sale);
   for(const line of cart){const p=parts.find(x=>x.id===line.id);p.qty-=line.count;await put("parts",p);}
   cart=[];parts=await all("parts");renderInventory();renderCart();$("posSearch").value="";renderMatches();$("saleMessage").textContent="Sale recorded successfully.";
@@ -81,7 +81,7 @@ function setTab(tab){
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
   ["inventory","pos","distributors"].forEach(id=>$(id).classList.toggle("hidden",id!==tab));
 }
-function connection(){const el=$("connection");el.textContent=navigator.onLine?"Internet available":"Offline — local demo mode";el.className="status "+(navigator.onLine?"online":"offline");}
+function connection(){const el=$("connection");el.textContent=navigator.onLine?"Internet available":"Offline — local mode";el.className="status "+(navigator.onLine?"online":"offline");}
 async function init(){
   db=await openDB();await seed();renderInventory();renderCart();
   const sales=await all("sales");$("salesCount").textContent=sales.length;
@@ -158,7 +158,7 @@ $("saveNewPart").textContent="Save Part";
   };
 
   
-  $("addSample").onclick=async()=>{for(const p of starterParts){await put("parts",p);}parts=await all("parts");renderInventory();};
+  
   document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
   $("distributorList").innerHTML=distributors.map(n=>`<div class="distributor"><strong>${esc(n)}</strong><span>Mock-up · Not connected</span></div>`).join("");
   connection();addEventListener("online",connection);addEventListener("offline",connection);
