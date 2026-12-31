@@ -85,9 +85,18 @@
       <input id="partCost" type="number" min="0" step="0.01">
     </div>
     <div>
-      <label for="partPrice">Selling Price ($)</label>
-      <input id="partPrice" type="number" min="0" step="0.01">
-    </div>
+     <div>
+  <label for="partPrice">Regular Retail — 40% Markup</label>
+  <input id="partPrice" type="number" readonly>
+</div>
+<div>
+  <label>Company Price — 38% Markup</label>
+  <input id="companyPrice" type="number" readonly>
+</div>
+<div>
+  <label>Employee Price — 10% Markup</label>
+  <input id="employeePrice" type="number" readonly>
+</div>
     <div>
       <label for="partQty">Starting Quantity</label>
       <input id="partQty" type="number" min="0" step="1" value="0">
