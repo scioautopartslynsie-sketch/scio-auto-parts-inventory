@@ -55,7 +55,7 @@ function renderInventory(){
       $("saveNewPart").textContent="Update Part";
     };
   });
-  $("partCount").textContent=parts.length;$("unitCount").textContent=parts.reduce((n,p)=>n+p.qty,0);
+ $("unitCount").textContent=parts.reduce((n,p)=>n+p.qty,0);
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderCart(){
